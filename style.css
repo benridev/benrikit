@@ -305,3 +305,43 @@ input[type="text"] {
   font-family: monospace;
   font-size: 1em;
 }
+#tab-excel-md textarea {
+  width: 100%;
+  min-height: 120px;
+  font-family: monospace;
+  margin-bottom: 8px;
+}
+#tab-excel-md pre {
+  background: #f8f8f8;
+  padding: 8px;
+  border: 1px solid #ddd;
+  white-space: pre-wrap;
+  margin-top: 8px;
+}
+
+#excel-md {
+  padding: 16px;
+}
+
+#excel-md-input {
+  width: 100%;
+  min-height: 120px;
+  font-family: monospace;
+  margin-bottom: 8px;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  resize: vertical;
+}
+
+#excel-md-output {
+  background: #f8f8f8;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  margin-top: 8px;
+  font-family: monospace;
+  font-size: 1em;
+}

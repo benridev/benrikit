@@ -19,6 +19,7 @@
     <button onclick="showTab('lineSignatureTab')">Create X-Line-Signature</button>
     <button onclick="showTab('generateModelFillableTab')">Generate Model Fillable</button>
     <button onclick="showTab('markdownOptimizerTab')">Markdown Optimizer</button>
+    <button onclick="showTab('excel-md')">Excel/Sheet to Markdown</button>
   </div>
   <div id="envTab" class="tab-content" style="display:none;">
     <h2>ENV to JSON Converter</h2>
@@ -236,11 +237,18 @@
     </div>
   </section>
 
+  <section id="excel-md" class="container tab-content" style="display:none;">
+    <h2>Excel/Sheet to Markdown Table Converter</h2>
+    <textarea id="excel-md-input" placeholder="Paste table data from Excel or Google Sheets here"></textarea>
+    <pre id="excel-md-output"></pre>
+  </section>
+
   <script src="script.js"></script>
   <script src="mysql-tool.js"></script>
   <script src="line-signature.js"></script>
   <script src="fillable.js"></script>
   <script src="md-optimizer-web.js"></script>
+  <script src="excel-md.js"></script>
 
 </body>
 

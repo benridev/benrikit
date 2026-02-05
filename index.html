@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENV to JSON Converter</title>
+  <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <h1>JSON Tools</h1>
+  <div>
+    <button onclick="showTab('envTab')">ENV to JSON Converter</button>
+    <button onclick="showTab('jsonMergerTab')">ECS task difinition Template JSON Merger</button>
+    <button onclick="showTab('taskDefEnvTab')">Task Definition ENV</button>
+    <button onclick="showTab('mysqlTab')">MySQL Insert Generator</button>
+    <button onclick="showTab('lineSignatureTab')">Create X-Line-Signature</button>
+    <button onclick="showTab('generateModelFillableTab')">Generate Model Fillable</button>
+    <button onclick="showTab('markdownOptimizerTab')">Markdown Optimizer</button>
+  </div>
+  <div id="envTab" class="tab-content" style="display:none;">
+    <h2>ENV to JSON Converter</h2>
+    <label>
+      <input type="checkbox" id="ignoreEmpty" />
+      Ignore empty values
+    </label>
+
+    <label>
+      <input type="checkbox" id="convertTypes" checked />
+      Convert "null", "true", "false" to native types
+    </label>
+    <label>
+      <input type="checkbox" id="convertNullToEmpty" checked />
+      Convert "null" to empty string
+    </label>
+
+    <div class="container">
+      <textarea id="envInput" placeholder="Paste your .env content here..."></textarea>
+
+      <div class="output-wrapper">
+        <textarea id="jsonOutput" placeholder="Converted JSON will appear here..." disabled></textarea>
+        <button id="copyBtn">Copy JSON</button>
+        <div id="flashMessage">Result copied</div>
+      </div>
+
+
+
+    </div>
+  </div>
+
+  <div id="jsonMergerTab" class="tab-content" style="display:none;">
+    <div class="container">
+      <!-- Left Column -->
+      <div class="left-column">
+        <div class="input-block">
+          <label>Template JSON</label>
+          <textarea id="templateJsonInput" placeholder="Paste template JSON here..."></textarea>
+        </div>
+        <div class="input-block">
+          <label>Current JSON</label>
+          <textarea id="currentJsonInput" placeholder="Paste current JSON here..."></textarea>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+
+      <div class="output-wrapper">
+        <label>Merged Output</label>
+        <textarea id="mergedJsonOutput" readonly></textarea>
+        <button id="copyMergedBtn">Copy JSON</button>
+        <div id="flashMergedMessage">Result copied</div>
+      </div>
+
+    </div>
+  </div>
+  <div id="taskDefEnvTab" class="tab-content" style="display:none;">
+    <h2>Task Definition ENV</h2>
+    <div class="container">
+      <div class="left-column">
+        <label>Fixed Text</label>
+        <input type="text" id="fixedTextInput"
+          placeholder="Enter fixed prefix (e.g. arn:aws:ssm:region:account:parameter/)" />
+
+        <label>ENV Input</label>
+        <textarea id="taskEnvInput" placeholder="Paste your .env content here..."></textarea>
+      </div>
+
+      <div class="output-wrapper">
+        <label>JSON Output</label>
+        <textarea id="taskEnvOutput" placeholder="Generated JSON will appear here..." disabled></textarea>
+        <button id="copyTaskEnvBtn">Copy JSON</button>
+        <div id="flashTaskEnvMessage">Result copied</div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <div id="mysqlTab" class="tab-content">
+    <div class="container">
+      <div class="left-column">
+        <div class="input-block">
+          <label>Table Name:</label>
+          <input type="text" id="tableName" placeholder="Enter table name" />
+          <label>Bulk Field Names (comma-separated):</label>
+          <input type="text" id="bulkFieldNames" placeholder="field1, field2, field3" />
+          <div class="bulk-adder">
+            <select id="bulkFieldType">
+              <option value="fixed">Fixed</option>
+              <option value="dynamic_text">Dynamic Text</option>
+              <option value="dynamic_datetime">Dynamic DateTime</option>
+            </select>
+            <button id="bulkAddBtn">Bulk Add</button>
+          </div>
+          <label>Loop Count:</label>
+          <input type="number" id="loopCount" min="1" value="1" />
+          <div class="query-option">
+            <input type="checkbox" id="singleQueryOption" />
+            <label for="singleQueryOption">Generate one INSERT with multiple rows</label>
+          </div>
+          <div class="field-adder">
+            <select id="fieldType">
+              <option value="fixed">Fixed</option>
+              <option value="dynamic_text">Dynamic Text</option>
+              <option value="dynamic_datetime">Dynamic DateTime</option>
+            </select>
+            <button id="addFieldBtn">Add Field</button>
+          </div>
+
+          <div id="fieldsList"></div>
+
+          <div class="save-clear-options" style="margin-top:10px;">
+            <button id="saveDataBtn">Save Data</button>
+            <button id="clearDataBtn">Clear Data</button>
+          </div>
+
+        </div>
+      </div>
+      <div class="output-wrapper">
+        <textarea id="mysqlOutput" placeholder="Generated MySQL INSERT queries will appear here..."></textarea>
+        <button id="copyMysqlBtn">Copy</button>
+        <div id="flashMysqlMessage">Copied!</div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <section id="lineSignatureTab" class="container tab-content" style="display:none;">
+    <div class="left-column">
+      <div class="input-block">
+        <label for="lineChannelSecret"><strong>Channel Secret</strong></label>
+        <input type="text" id="lineChannelSecret" placeholder="Enter your LINE Channel Secret" />
+      </div>
+
+      <div class="input-block">
+        <label for="lineRequestBody"><strong>Request Body (raw JSON/text)</strong></label>
+        <textarea id="lineRequestBody" placeholder='Paste raw body or pretty JSON, e.g. {"events":[...]}'></textarea>
+
+        <!-- NEW: Normalize option -->
+        <label style="margin-top:8px; display:flex; align-items:center; gap:8px;">
+          <input type="checkbox" id="normalizeJsonOption" />
+          Normalize JSON (parse & compact before signing)
+        </label>
+
+        <small>
+          Tip: For exact webhook verification, paste the <em>raw</em> body bytes as received.
+          Normalizing changes whitespace and may produce a different signature than LINE's original raw body.
+        </small>
+      </div>
+    </div>
+
+    <div class="output-wrapper">
+      <label for="lineSignatureOutput"><strong>X-Line-Signature</strong></label>
+      <textarea id="lineSignatureOutput" readonly></textarea>
+
+      <button id="copyLineSignatureBtn">Copy Signature</button>
+      <div id="flashLineSignatureMessage">Result copied</div>
+    </div>
+  </section>
+
+  <section id="generateModelFillableTab" class="container tab-content" style="display:none;">
+    <div class="container">
+      <div class="left-column">
+        <div class="input-block">
+          <label for="dbColumns"><strong>Database Columns</strong></label>
+          <textarea id="dbColumns" placeholder='Paste columns seperated by new line' rows="8"></textarea>
+          <div id="errorMsg" style="color:red; font-size:14px; margin-top:5px;"></div>
+        </div>
+      </div>
+
+      <div class="output-wrapper">
+        <label for="fillable"><strong>Fillable</strong></label>
+        <textarea id="fillable" readonly></textarea>
+
+        <button id="copyFillableBtn">Copy Fillable</button>
+        <div id="flashFillable">Result copied</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="markdownOptimizerTab" class="container tab-content" style="display:none;">
+    <div class="container">
+      <div class="left-column">
+        <div class="input-block">
+          <h3>Markdown Optimizer</h3>
+          <p>Upload a markdown file to optimize its formatting:</p>
+          <ul style="font-size:14px; margin:10px 0;">
+            <li>Converts numbered sections to H2 headings</li>
+            <li>Normalizes tabs to spaces</li>
+            <li>Fixes list spacing</li>
+            <li>Removes excessive blank lines</li>
+          </ul>
+          
+          <div style="margin-top:20px;">
+            <input type="file" id="mdFileInput" accept=".md,.txt" style="margin-bottom:15px;" />
+            <div id="mdFileInfo" style="font-size:14px; color:#666; margin-bottom:10px;"></div>
+            <button id="optimizeMdBtn" style="padding:10px 20px; font-size:14px; cursor:pointer;" disabled>
+              Optimize Markdown
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="output-wrapper">
+        <label><strong>Optimized Output</strong></label>
+        <textarea id="mdOptimizedOutput" readonly placeholder="Optimized markdown will appear here..."></textarea>
+        
+        <button id="downloadMdBtn" style="display:none;">Download Optimized File</button>
+        <button id="copyMdBtn" style="display:none;">Copy to Clipboard</button>
+        <div id="flashMdMessage">Copied!</div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+  <script src="mysql-tool.js"></script>
+  <script src="line-signature.js"></script>
+  <script src="fillable.js"></script>
+  <script src="md-optimizer-web.js"></script>
+
+</body>
+
+</html>

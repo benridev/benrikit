@@ -35,6 +35,7 @@
       <button class="nav-btn" data-tab="markdownOptimizerTab" onclick="showTab('markdownOptimizerTab')">Markdown Optimizer</button>
       <button class="nav-btn" data-tab="excel-md" onclick="showTab('excel-md')">Excel &rarr; Markdown</button>
       <button class="nav-btn" data-tab="dummyTextTab" onclick="showTab('dummyTextTab')">Dummy Text</button>
+      <button class="nav-btn" data-tab="sqlBeautifierTab" onclick="showTab('sqlBeautifierTab')">SQL Beautifier</button>
     </nav>
   </header>
 
@@ -92,6 +93,11 @@
           <div class="tool-icon">Aa</div>
           <h3>Dummy Text Generator</h3>
           <p>Generate text of a target length with a live character counter.</p>
+        </button>
+        <button class="tool-card" onclick="showTab('sqlBeautifierTab')">
+          <div class="tool-icon">SQL</div>
+          <h3>SQL Beautifier</h3>
+          <p>Paste messy SQL, get a clean, formatted query you can copy.</p>
         </button>
       </div>
     </section>
@@ -393,6 +399,61 @@
       </div>
     </section>
 
+    <section id="sqlBeautifierTab" class="tab-content" style="display:none;">
+      <div class="tool-header">
+        <h2>SQL Beautifier</h2>
+        <p class="tool-subtitle">Paste messy SQL, get a clean, formatted query.</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="toggle">
+          <span>Dialect</span>
+          <select id="sqlDialect" style="width:auto; min-width:140px;">
+            <option value="sql">Standard SQL</option>
+            <option value="mysql" selected>MySQL</option>
+            <option value="mariadb">MariaDB</option>
+            <option value="postgresql">PostgreSQL</option>
+            <option value="sqlite">SQLite</option>
+            <option value="bigquery">BigQuery</option>
+            <option value="redshift">Redshift</option>
+            <option value="snowflake">Snowflake</option>
+            <option value="tsql">T-SQL (SQL Server)</option>
+            <option value="plsql">PL/SQL (Oracle)</option>
+          </select>
+        </label>
+        <label class="toggle">
+          <span>Indent</span>
+          <select id="sqlIndent" style="width:auto; min-width:110px;">
+            <option value="2" selected>2 spaces</option>
+            <option value="4">4 spaces</option>
+            <option value="tab">Tab</option>
+          </select>
+        </label>
+        <label class="toggle">
+          <span>Keywords</span>
+          <select id="sqlKeywordCase" style="width:auto; min-width:130px;">
+            <option value="upper" selected>UPPERCASE</option>
+            <option value="lower">lowercase</option>
+            <option value="preserve">Preserve</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="container">
+        <div class="panel">
+          <div class="panel-label">SQL Input</div>
+          <textarea id="sqlInput" placeholder="Paste your SQL here..."></textarea>
+        </div>
+
+        <div class="output-wrapper panel">
+          <div class="panel-label">Formatted</div>
+          <textarea id="sqlOutput" placeholder="Formatted SQL will appear here..." readonly></textarea>
+          <button id="copySqlBtn" class="copy-btn">Copy</button>
+          <div id="flashSqlMessage" class="flash">Result copied</div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="app-footer">
@@ -401,6 +462,7 @@
     <span>Runs entirely in your browser &mdash; no data leaves your device.</span>
   </footer>
 
+  <script src="https://unpkg.com/sql-formatter@15.4.9/dist/sql-formatter.min.js"></script>
   <script src="script.js"></script>
   <script src="mysql-tool.js"></script>
   <script src="line-signature.js"></script>
@@ -408,6 +470,7 @@
   <script src="md-optimizer-web.js"></script>
   <script src="excel-md.js"></script>
   <script src="dummy-text.js"></script>
+  <script src="sql-beautifier.js"></script>
   <script>
     // Enhance showTab: highlight active nav button + scroll to top.
     // Runs after other scripts so it overrides the default showTab.
